@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xotira O'yini</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #1e1e2e;
+            color: #ffffff;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+            color: #a6e3a1;
+        }
+
+        .stats {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+
+        .game-board {
+            display: grid;
+            grid-template-columns: repeat(4, 80px);
+            grid-gap: 12px;
+        }
+
+        .card {
+            width: 80px;
+            height: 80px;
+            background-color: #313244;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            cursor: pointer;
+            user-select: none;
+            transition: transform 0.3s, background-color 0.3s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+
+        .card:hover {
+            background-color: #45475a;
+        }
+
+        .card.flipped {
+            background-color: #89b4fa;
+            color: #1e1e2e;
+            transform: rotateY(180deg);
+        }
+
+        .card.matched {
+            background-color: #a6e3a1;
+            color: #1e1e2e;
+            cursor: default;
+        }
+
+        button {
+            margin-top: 25px;
+            padding: 10px 25px;
+            font-size: 1rem;
+            font-weight: bold;
+            background-color: #f38ba8;
+            color: #1e1e2e;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        button:hover {
+            background-color: #eba0ac;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Xotira O'yini</h1>
+    <div class="stats">Urinishlar soni: <span id="moves">0</span></div>
+    <div class="game-board" id="board"></div>
+    <button onclick="startGame()">Qayta boshlash</button>
+
+    <script>
+        const emojis = ['🍎', '🍌', '🍇', '🍉', '🍓', '🍒', '🥝', '🍍'];
+        let cards = [];
+        let flippedCards = [];
+        let matchedPairs = 0;
+        let moves = 0;
+        let lockBoard = false;
+
+        const board = document.getElementById('board');
+        const movesDisplay = document.getElementById('moves');
+
+        function startGame() {
+            board.innerHTML = '';
+            flippedCards = [];
+            matchedPairs = 0;
+            moves = 0;
+            lockBoard = false;
+            movesDisplay.textContent = moves;
+
+            cards = [...emojis, ...emojis];
+            cards.sort(() => Math.random() - 0.5);
+
+            cards.forEach((emoji) => {
+                const card = document.createElement('div');
+                card.classList.add('card');
+                card.dataset.emoji = emoji;
+                card.textContent = '?';
+                card.addEventListener('click', flipCard);
+                board.appendChild(card);
+            });
+        }
+
+        function flipCard() {
+            if (lockBoard) return;
+            if (this === flippedCards[0]) return;
+            if (this.classList.contains('matched')) return;
+
+            this.classList.add('flipped');
+            this.textContent = this.dataset.emoji;
+            flippedCards.push(this);
+
+            if (flippedCards.length === 2) {
+                moves++;
+                movesDisplay.textContent = moves;
+                checkMatch();
+            }
+        }
+
+        function checkMatch() {
+            const [card1, card2] = flippedCards;
+            const isMatch = card1.dataset.emoji === card2.dataset.emoji;
+
+            if (isMatch) {
+                card1.classList.add('matched');
+                card2.classList.add('matched');
+                flippedCards = [];
+                matchedPairs++;
+
+                if (matchedPairs === emojis.length) {
+                    setTimeout(() => {
+                        alert(`Tabriklaymiz! Siz ${moves} ta urinishda g'olib bo'ldingiz!`);
+                    }, 300);
+                }
+            } else {
+                lockBoard = true;
+                setTimeout(() => {
+                    card1.classList.remove('flipped');
+                    card2.classList.remove('flipped');
+                    card1.textContent = '?';
+                    card2.textContent = '?';
+                    flippedCards = [];
+                    lockBoard = false;
+                }, 800);
+            }
+        }
+
+        startGame();
+    </script>
+</body>
+</html>
