@@ -1,0 +1,75 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+    background-color: #1e1e2e;
+    color: #ffffff;
+}
+
+h1 {
+    margin-bottom: 10px;
+    color: #a6e3a1;
+}
+
+.stats {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+}
+
+.game-board {
+    display: grid;
+    grid-template-columns: repeat(4, 80px);
+    grid-gap: 12px;
+}
+
+.card {
+    width: 80px;
+    height: 80px;
+    background-color: #313244;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.2rem;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.3s, background-color 0.3s;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.card:hover {
+    background-color: #45475a;
+}
+
+.card.flipped {
+    background-color: #89b4fa;
+    color: #1e1e2e;
+    transform: rotateY(180deg);
+}
+
+.card.matched {
+    background-color: #a6e3a1;
+    color: #1e1e2e;
+    cursor: default;
+}
+
+button {
+    margin-top: 25px;
+    padding: 10px 25px;
+    font-size: 1rem;
+    font-weight: bold;
+    background-color: #f38ba8;
+    color: #1e1e2e;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+button:hover {
+    background-color: #eba0ac;
+}
